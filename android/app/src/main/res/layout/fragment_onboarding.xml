@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fragment_onboarding.xml — контейнер ViewPager2 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bgPrimary">
+
+    <!-- ViewPager2 занимает всё пространство -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- Нижняя панель: dots + кнопки -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp" android:paddingBottom="40dp">
+
+        <!-- Dots -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabDots"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" android:layout_marginBottom="28dp"
+            app:tabIndicatorHeight="8dp" app:tabIndicatorColor="@color/nexaBlue"
+            app:tabBackground="@drawable/dot_selector"
+            app:tabMinWidth="8dp" app:tabMaxWidth="8dp"
+            app:tabPaddingStart="4dp" app:tabPaddingEnd="4dp"
+            xmlns:app="http://schemas.android.com/apk/res-auto"/>
+
+        <!-- Кнопка Далее -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNext"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginBottom="12dp"
+            android:text="Далее"
+            style="@style/Widget.NexaCity.Button"/>
+
+        <!-- Кнопка Пропустить -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSkip"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:text="Пропустить"
+            style="@style/Widget.NexaCity.Button.Outlined"/>
+    </LinearLayout>
+</LinearLayout>

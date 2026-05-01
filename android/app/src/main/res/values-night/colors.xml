@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/values-night/colors.xml — iOS 26 Dark Mode палитра -->
+<resources>
+    <!-- Фоновые цвета (системные уровни) -->
+    <color name="bgPrimary">    #000000</color>
+    <color name="bgSecondary">  #1C1C1E</color>
+    <color name="bgTertiary">   #2C2C2E</color>
+    <color name="bgQuaternary"> #3A3A3C</color>
+
+    <!-- Стекло / карточки -->
+    <color name="glassCardBg">  #1AFFFFFF</color>
+    <color name="glassBorder">  #33FFFFFF</color>
+    <color name="glassBlur">    #80000000</color>
+
+    <!-- Текст -->
+    <color name="textPrimary">   #FFFFFF</color>
+    <color name="textSecondary"> #EBEBF599</color>  <!-- 60% белого -->
+    <color name="textTertiary">  #EBEBF54D</color>  <!-- 30% белого -->
+    <color name="textPlaceholder">#EBEBF53D</color>
+
+    <!-- Акцентные (те же что и в светлой — Apple не меняет акценты) -->
+    <color name="nexaBlue">   #007AFF</color>
+    <color name="nexaGreen">  #30D158</color>
+    <color name="nexaOrange"> #FF9F0A</color>
+    <color name="nexaRed">    #FF453A</color>
+    <color name="nexaPurple"> #5E5CE6</color>
+    <color name="nexaTeal">   #5AC8FA</color>
+    <color name="nexaYellow"> #FFD60A</color>
+    <color name="nexaPink">   #FF375F</color>
+
+    <!-- Разделители -->
+    <color name="separator">      #54545899</color>
+    <color name="separatorOpaque">#38383A</color>
+
+    <!-- Fills (для кнопок, чипов) -->
+    <color name="fillPrimary">   #7878805C</color>  <!-- 36% -->
+    <color name="fillSecondary"> #78788052</color>  <!-- 32% -->
+    <color name="fillTertiary">  #7676803D</color>  <!-- 24% -->
+    <color name="fillQuaternary">#74748029</color>  <!-- 16% -->
+
+    <!-- Системные (белый/чёрный инвертируются) -->
+    <color name="white">  #FFFFFF</color>
+    <color name="black">  #000000</color>
+    <color name="surface">#1C1C1E</color>
+
+    <!-- Навигация -->
+    <color name="bottomNavBg">     #1C1C1E</color>
+    <color name="bottomNavBorder"> #38383A</color>
+    <color name="bottomNavActive"> #007AFF</color>
+    <color name="bottomNavInactive">#636366</color>
+
+    <!-- Маркет -->
+    <color name="priceColor">   #30D158</color>
+    <color name="discountColor">#FF453A</color>
+    <color name="oldPriceColor">#636366</color>
+    <color name="ratingColor">  #FF9F0A</color>
+    <color name="stockOk">      #30D158</color>
+    <color name="stockOut">     #FF453A</color>
+
+    <!-- Статусы заказа -->
+    <color name="statusPending">   #FF9F0A</color>
+    <color name="statusConfirmed"> #007AFF</color>
+    <color name="statusPreparing"> #5E5CE6</color>
+    <color name="statusDelivering">#30D158</color>
+    <color name="statusDone">      #30D158</color>
+    <color name="statusCancelled"> #FF453A</color>
+
+    <!-- Роли пользователей -->
+    <color name="roleUser">    #636366</color>
+    <color name="roleSeller">  #FF9F0A</color>
+    <color name="roleDriver">  #30D158</color>
+    <color name="roleCourier"> #5AC8FA</color>
+    <color name="roleAdmin">   #FF453A</color>
+</resources>

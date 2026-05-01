@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NexaCity</string>
+    <string name="hms_app_id">placeholder</string>
+    <string name="default_web_client_id">placeholder</string>
+    <string name="google_maps_key">placeholder</string>
+    <string name="widget_description">NexaCity Widget</string>
+    <string name="btn_login">Sign In</string>
+    <string name="btn_google">Continue with Google</string>
+    <string name="btn_biometric">Biometrics</string>
+    <string name="txt_forgot">Forgot password?</string>
+    <string name="txt_no_account">No account? </string>
+    <string name="txt_register">Sign Up</string>
+    <string name="txt_or">or</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="app_tagline">Urban Super Platform</string>
+</resources>

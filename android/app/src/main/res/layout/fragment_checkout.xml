@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bgPrimary">
+
+    <!-- Header -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingTop="56dp" android:paddingHorizontal="20dp" android:paddingBottom="12dp">
+        <ImageButton android:id="@+id/btnBack"
+            android:layout_width="36dp" android:layout_height="36dp"
+            android:background="@drawable/bg_chip_glass"
+            android:src="@drawable/ic_back" android:layout_marginEnd="12dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Оформление заказа"
+            android:textAppearance="@style/TextAppearance.NexaCity.Title2"/>
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+        android:background="@color/glassBorder"/>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:overScrollMode="never">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+
+            <!-- Адрес доставки -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Адрес доставки"
+                android:textAppearance="@style/TextAppearance.NexaCity.Title3"
+                android:layout_marginBottom="10dp"/>
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardAddress"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:padding="14dp">
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                        android:src="@drawable/ic_location" android:layout_marginEnd="10dp"/>
+                    <TextView android:id="@+id/tvSelectedAddress"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Выбрать адрес доставки"
+                        android:textColor="@color/nexaBlue" android:textSize="15sp"/>
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                        android:src="@drawable/ic_chevron_right" android:alpha="0.4"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Состав заказа -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Состав заказа"
+                android:textAppearance="@style/TextAppearance.NexaCity.Title3"
+                android:layout_marginBottom="10dp"/>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvOrderItems"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:padding="8dp" android:nestedScrollingEnabled="false"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Способ оплаты -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Способ оплаты"
+                android:textAppearance="@style/TextAppearance.NexaCity.Title3"
+                android:layout_marginBottom="10dp"/>
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                app:singleSelection="true" app:selectionRequired="true">
+                <com.google.android.material.chip.Chip android:id="@+id/chipCard"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Банковская карта" style="@style/Widget.NexaCity.Chip"/>
+                <com.google.android.material.chip.Chip android:id="@+id/chipCash"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Наличные" style="@style/Widget.NexaCity.Chip"/>
+                <com.google.android.material.chip.Chip android:id="@+id/chipCoins"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="NexaCoins" style="@style/Widget.NexaCity.Chip"/>
+                <com.google.android.material.chip.Chip android:id="@+id/chipSber"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="SberPay" style="@style/Widget.NexaCity.Chip"/>
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Промокод -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Промокод"
+                android:textAppearance="@style/TextAppearance.NexaCity.Title3"
+                android:layout_marginBottom="10dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilPromo"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginEnd="10dp"
+                    android:hint="Введи промокод" style="@style/Widget.NexaCity.TextField"
+                    app:startIconDrawable="@drawable/ic_promo">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPromo"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="textCapCharacters" android:imeOptions="actionDone"
+                        android:textColor="@color/textPrimary"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnApplyPromo"
+                    android:layout_width="wrap_content" android:layout_height="52dp"
+                    android:text="Применить" style="@style/Widget.NexaCity.Button.Outlined"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvPromoSuccess"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/nexaGreen" android:textSize="13sp"
+                android:layout_marginBottom="20dp" android:visibility="gone"/>
+
+            <!-- Итог -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp" style="@style/Widget.NexaCity.Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Товары"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Subheadline"/>
+                        <TextView android:id="@+id/tvSubtotal"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Subheadline"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Доставка"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Subheadline"/>
+                        <TextView android:id="@+id/tvDelivery"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Subheadline"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/rowDiscount"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="10dp"
+                        android:visibility="gone">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Скидка"
+                            android:textColor="@color/nexaGreen"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Subheadline"/>
+                        <TextView android:id="@+id/tvDiscount"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/nexaGreen"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Subheadline"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                        android:background="@color/glassBorder" android:layout_marginBottom="10dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Итого"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Title3"/>
+                        <TextView android:id="@+id/tvTotal"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/nexaGreen" android:textSize="20sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Кнопка оплаты + прогресс -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp"
+        android:background="@color/bgSecondary">
+        <ProgressBar android:id="@+id/progressOrder"
+            android:layout_width="32dp" android:layout_height="32dp"
+            android:layout_gravity="center" android:layout_marginBottom="8dp"
+            android:visibility="gone"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPlaceOrder"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:text="Оплатить"
+            style="@style/Widget.NexaCity.Button"/>
+    </LinearLayout>
+
+</LinearLayout>

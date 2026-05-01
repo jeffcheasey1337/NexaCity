@@ -1,0 +1,44 @@
+version: '3.9'
+
+# ════════════════════════════════════════════════════════
+# Overrides для локальной разработки
+# Запуск: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+# ════════════════════════════════════════════════════════
+
+services:
+
+  api:
+    build:
+      # В dev — монтируем исходники, hot-reload через spring-devtools
+      context: ./server
+      dockerfile: Dockerfile.dev
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_JPA_SHOW_SQL:    "true"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
+      # Mailhog вместо реального SMTP
+      SPRING_MAIL_HOST: mailhog
+      SPRING_MAIL_PORT: "1025"
+      JAVA_OPTS: >-
+        -XX:+UseContainerSupport
+        -XX:MaxRAMPercentage=75.0
+        -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+    ports:
+      - "8080:8080"
+      - "5005:5005"   # Remote debug
+    volumes:
+      - ./server/src:/build/src   # Hot reload
+      - ./server/build:/build/build
+
+  postgres:
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: dev_password
+
+  redis:
+    ports:
+      - "6379:6379"
+
+  mailhog:
+    profiles: []   # Убираем profile — mailhog всегда запущен в dev

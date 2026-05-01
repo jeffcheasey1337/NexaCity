@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bgPrimary"
+    android:overScrollMode="never">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="32dp">
+
+        <!-- Map (full width, no top padding — edge-to-edge) -->
+        <fragment android:id="@+id/mapFragment"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="280dp"/>
+
+        <!-- Status card overlapping map bottom -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="-32dp"
+            style="@style/Widget.NexaCity.Card.Large">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+
+                <!-- Order number + status badge -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="16dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvOrderNumber"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Заказ #0000"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Title3"/>
+                        <TextView android:id="@+id/tvEta"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="~30 мин"
+                            android:textColor="@color/nexaOrange"
+                            android:textSize="14sp" android:textStyle="bold"
+                            android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+                    <TextView android:id="@+id/tvStatus"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="В пути"
+                        android:background="@drawable/bg_chip_blue"
+                        android:textColor="@color/nexaBlue"
+                        android:textSize="12sp" android:textStyle="bold"
+                        android:paddingHorizontal="12dp" android:paddingVertical="6dp"/>
+                </LinearLayout>
+
+                <!-- Progress steps -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Step 1 -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+                        <ImageView android:id="@+id/ivStep1"
+                            android:layout_width="32dp" android:layout_height="32dp"
+                            android:src="@drawable/ic_step_done"
+                            android:layout_marginEnd="12dp"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Заказ принят"
+                                android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
+                            <TextView android:id="@+id/tvStep1Time"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Step 2 -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+                        <ImageView android:id="@+id/ivStep2"
+                            android:layout_width="32dp" android:layout_height="32dp"
+                            android:src="@drawable/ic_step_done"
+                            android:layout_marginEnd="12dp"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Готовится"
+                                android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
+                            <TextView android:id="@+id/tvStep2Time"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Step 3 — active -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+                        <ImageView android:id="@+id/ivStep3"
+                            android:layout_width="32dp" android:layout_height="32dp"
+                            android:src="@drawable/ic_step_active"
+                            android:layout_marginEnd="12dp"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="В пути"
+                                android:textColor="@color/nexaBlue"
+                                android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
+                            <TextView android:id="@+id/tvCourierName"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Step 4 — pending -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:alpha="0.4">
+                        <ImageView android:layout_width="32dp" android:layout_height="32dp"
+                            android:src="@drawable/ic_step_pending"
+                            android:layout_marginEnd="12dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Доставлено"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Courier card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp" android:layout_marginTop="12dp"
+            style="@style/Widget.NexaCity.Card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:padding="16dp">
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivCourierAvatar"
+                    android:layout_width="48dp" android:layout_height="48dp"
+                    android:src="@drawable/ic_avatar_placeholder"
+                    android:layout_marginEnd="12dp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/tvCourierFullName"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
+                    <TextView android:id="@+id/tvCourierRating"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/nexaOrange" android:textSize="13sp"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCallCourier"
+                        android:layout_width="44dp" android:layout_height="44dp"
+                        android:layout_marginEnd="8dp"
+                        app:icon="@drawable/ic_phone"
+                        style="@style/Widget.NexaCity.Button.Outlined"
+                        app:iconGravity="textStart"
+                        android:text=""/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChatCourier"
+                        android:layout_width="44dp" android:layout_height="44dp"
+                        app:icon="@drawable/ic_chat"
+                        style="@style/Widget.NexaCity.Button.Outlined"
+                        app:iconGravity="textStart"
+                        android:text=""/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

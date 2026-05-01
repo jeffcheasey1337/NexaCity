@@ -1,0 +1,41 @@
+# ════════════════════════════════════════════════════════
+# application-test.yml — конфиг для тестов
+# ════════════════════════════════════════════════════════
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  # H2 для @DataJpaTest
+  datasource:
+    url: jdbc:h2:mem:nexacity_test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # Отключить Redis autoconfig в unit тестах
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  # Отключить mail autoconfig
+  mail:
+    host: localhost
+    port: 3025
+
+nexacity:
+  jwt:
+    secret: "nexacity-test-secret-key-min-32-chars-here!!"
+    access-expiration: 86400000
+    refresh-expiration: 2592000000
+  mail:
+    from: test@nexacity.ru
+    base-url: http://localhost:8080
+
+logging:
+  level:
+    root: WARN
+    com.nexacity: INFO

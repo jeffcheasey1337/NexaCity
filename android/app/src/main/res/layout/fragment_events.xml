@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fragment_events.xml -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bgPrimary">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="56dp" android:paddingHorizontal="20dp" android:paddingBottom="8dp">
+
+            <!-- Header -->
+            <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Афиша"
+                    android:textAppearance="@style/TextAppearance.NexaCity.LargeTitle"
+                    android:layout_centerVertical="true"/>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDateFilter"
+                    android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:layout_alignParentEnd="true" android:layout_centerVertical="true"
+                    android:text="Сегодня ▾"
+                    style="@style/Widget.NexaCity.Button.Outlined"/>
+            </RelativeLayout>
+
+            <!-- Type filter chips -->
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:scrollbars="none" android:layout_marginBottom="4dp">
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupTypes"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    app:singleSelection="true" app:selectionRequired="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAll" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="Все"
+                        android:checked="true" style="@style/Widget.NexaCity.Chip"/>
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipConcert" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="Концерты"
+                        style="@style/Widget.NexaCity.Chip"/>
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipTheater" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="Театр"
+                        style="@style/Widget.NexaCity.Chip"/>
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipCinema" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="Кино"
+                        style="@style/Widget.NexaCity.Chip"/>
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipSport" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="Спорт"
+                        style="@style/Widget.NexaCity.Chip"/>
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipExhibition" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="Выставки"
+                        style="@style/Widget.NexaCity.Chip"/>
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvEvents"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="90dp"
+            android:clipToPadding="false"/>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

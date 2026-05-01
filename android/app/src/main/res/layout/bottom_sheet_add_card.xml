@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="16dp">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCardNumber"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="Номер карты" android:inputType="number"/>
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCardExpiry"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="ММ/ГГ"/>
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCardCvv"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="CVV" android:inputType="numberPassword"/>
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCardName"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="Имя владельца"/>
+    <Button android:id="@+id/btnSaveCard" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Сохранить карту"/>
+</LinearLayout>

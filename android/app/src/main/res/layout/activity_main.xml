@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph"/>
+
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#1E1E1E"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnHome"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="Home"
+            android:textColor="#FFFFFF" android:textAllCaps="false"
+            android:background="@android:color/transparent"/>
+
+        <Button android:id="@+id/btnMarket"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="Market"
+            android:textColor="#FFFFFF" android:textAllCaps="false"
+            android:background="@android:color/transparent"/>
+
+        <Button android:id="@+id/btnFood"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="Food"
+            android:textColor="#FFFFFF" android:textAllCaps="false"
+            android:background="@android:color/transparent"/>
+
+        <Button android:id="@+id/btnProfile"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="Profile"
+            android:textColor="#FFFFFF" android:textAllCaps="false"
+            android:background="@android:color/transparent"/>
+    </LinearLayout>
+
+</LinearLayout>

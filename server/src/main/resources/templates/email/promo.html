@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Специальное предложение</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}body{background:#0A0A12;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:#fff}.wrapper{max-width:600px;margin:0 auto;padding:32px 16px}.header{text-align:center;padding:32px 0 24px}.logo-wrap{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:linear-gradient(135deg,#5E5CE6,#007AFF);border-radius:14px;margin-bottom:14px}.logo-text{font-size:26px;font-weight:800;color:#fff}.brand-name{font-size:22px;font-weight:700}.brand-sub{font-size:13px;color:#666;margin-top:4px}.promo-hero{background:linear-gradient(135deg,#1A0A2E,#0A1A2E);border-radius:20px;padding:36px 28px;text-align:center;border:1px solid rgba(94,92,230,.25);margin-bottom:16px}.promo-label{font-size:12px;color:#9B97FF;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}.promo-title{font-size:28px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:8px}.promo-discount{font-size:52px;font-weight:900;background:linear-gradient(135deg,#5E5CE6,#007AFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:16px}.code-box{background:#2C2C2E;border-radius:12px;padding:16px 24px;display:inline-block;margin:16px auto}.code-label{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}.code-value{font-family:monospace;font-size:22px;font-weight:700;color:#fff;letter-spacing:3px}.valid-until{font-size:13px;color:#A1A1AA;margin-top:12px}.btn-wrap{text-align:center;margin:24px 0 4px}.btn{display:inline-block;padding:15px 40px;background:#5E5CE6;color:#fff!important;text-decoration:none;border-radius:14px;font-size:16px;font-weight:600}.footer{text-align:center;padding:24px 0 0}.footer p{font-size:12px;color:#444;line-height:1.8}.footer a{color:#555;text-decoration:underline}
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="logo-wrap"><span class="logo-text">N</span></div>
+    <div class="brand-name">NexaCity</div>
+    <div class="brand-sub">Специальное предложение</div>
+  </div>
+  <div class="promo-hero">
+    <div class="promo-label">Только для тебя</div>
+    <div class="promo-title" th:text="${promoTitle}">Скидка на доставку еды</div>
+    <div class="promo-discount" th:text="${discount}">30%</div>
+    <p style="font-size:15px;color:#A1A1AA;margin-bottom:20px;">
+      Привет, <span th:text="${name}">Алексей</span>! Используй промокод:
+    </p>
+    <div class="code-box">
+      <div class="code-label">Промокод</div>
+      <div class="code-value" th:text="${promoCode}">NEXA30</div>
+    </div>
+    <div class="valid-until">
+      Действует до: <strong style="color:#FF9F0A;" th:text="${validUntil}">31 июля 2025</strong>
+    </div>
+  </div>
+  <div class="btn-wrap">
+    <a th:href="${ctaUrl}" class="btn">Использовать скидку</a>
+  </div>
+  <div class="footer">
+    <p>© <span th:text="${year}">2025</span> NexaCity · <a href="#">Отписаться</a> · <a href="#">Политика</a></p>
+  </div>
+</div>
+</body>
+</html>

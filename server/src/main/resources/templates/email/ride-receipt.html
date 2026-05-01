@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Чек поездки</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}body{background:#0A0A12;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:#fff}.wrapper{max-width:600px;margin:0 auto;padding:32px 16px}.header{text-align:center;padding:32px 0 24px}.logo-wrap{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:linear-gradient(135deg,#5E5CE6,#007AFF);border-radius:14px;margin-bottom:14px}.logo-text{font-size:26px;font-weight:800;color:#fff}.brand-name{font-size:22px;font-weight:700}.brand-sub{font-size:13px;color:#666;margin-top:4px}.card{background:#1C1C1E;border-radius:20px;padding:32px;border:1px solid rgba(255,255,255,.08);margin-bottom:16px}.route-visual{display:flex;flex-direction:column;gap:0;margin:20px 0}.route-point{display:flex;align-items:center;gap:12px;padding:12px 0}.route-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}.route-dot.green{background:#30D158}.route-dot.red{background:#FF453A}.route-line{width:2px;height:24px;background:rgba(255,255,255,.15);margin-left:5px}.route-label{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.05em}.route-addr{font-size:15px;color:#E5E5EA;margin-top:2px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.info-item{background:#2C2C2E;border-radius:10px;padding:14px}.info-label{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}.info-value{font-size:15px;color:#E5E5EA;font-weight:500}.price-big{text-align:center;padding:20px;background:rgba(48,209,88,.08);border-radius:14px;margin-top:16px}.price-label{font-size:13px;color:#30D158;margin-bottom:4px}.price-value{font-size:32px;font-weight:800;color:#30D158}.footer{text-align:center;padding:24px 0 0}.footer p{font-size:12px;color:#444;line-height:1.8}.footer a{color:#555;text-decoration:underline}
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="logo-wrap"><span class="logo-text">N</span></div>
+    <div class="brand-name">NexaCity</div>
+    <div class="brand-sub">Такси</div>
+  </div>
+  <div class="card">
+    <div style="font-size:20px;font-weight:700;margin-bottom:4px;">Чек поездки 🚗</div>
+    <div style="font-size:14px;color:#666;">Привет, <span th:text="${name}">Алексей</span></div>
+    <div class="route-visual">
+      <div class="route-point">
+        <div><div class="route-dot green"></div></div>
+        <div><div class="route-label">Откуда</div><div class="route-addr" th:text="${from}">Ленина, 42</div></div>
+      </div>
+      <div style="width:2px;height:20px;background:rgba(255,255,255,.12);margin-left:5px;"></div>
+      <div class="route-point">
+        <div><div class="route-dot red"></div></div>
+        <div><div class="route-label">Куда</div><div class="route-addr" th:text="${to}">Пушкина, 10</div></div>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-label">Класс</div><div class="info-value" th:text="${carClass}">Комфорт</div></div>
+      <div class="info-item"><div class="info-label">Водитель</div><div class="info-value" th:text="${driverName}">Дмитрий</div></div>
+      <div class="info-item"><div class="info-label">Расстояние</div><div class="info-value" th:text="${distanceKm} + ' км'">5.2 км</div></div>
+      <div class="info-item"><div class="info-label">Время</div><div class="info-value" th:text="${duration} + ' мин'">18 мин</div></div>
+    </div>
+    <div class="price-big">
+      <div class="price-label">Стоимость поездки</div>
+      <div class="price-value" th:text="${#numbers.formatDecimal(price, 0, 'COMMA', 0, 'POINT')} + ' ₽'">349 ₽</div>
+    </div>
+  </div>
+  <div class="footer">
+    <p>© <span th:text="${year}">2025</span> NexaCity Такси · <a href="#">Поддержка</a></p>
+  </div>
+</div>
+</body>
+</html>

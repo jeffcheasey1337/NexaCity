@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bgPrimary">
+
+    <!-- Full-screen map -->
+    <fragment android:id="@+id/mapFragment"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- Bottom card -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="0dp"
+        style="@style/Widget.NexaCity.Card.Large"
+        app:cardCornerRadius="24dp"
+        app:strokeWidth="0dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+
+            <!-- Handle -->
+            <View android:layout_width="40dp" android:layout_height="4dp"
+                android:background="@color/glassBorder" android:layout_gravity="center"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Status -->
+            <TextView android:id="@+id/tvStatus"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Водитель едет к вам"
+                android:textAppearance="@style/TextAppearance.NexaCity.Title3"
+                android:layout_marginBottom="4dp"/>
+            <TextView android:id="@+id/tvEta"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="~5 мин"
+                android:textColor="@color/nexaBlue" android:textSize="16sp"
+                android:textStyle="bold" android:layout_marginBottom="20dp"/>
+
+            <!-- Driver row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivDriverAvatar"
+                    android:layout_width="52dp" android:layout_height="52dp"
+                    android:src="@drawable/ic_avatar_placeholder"
+                    android:layout_marginEnd="12dp"/>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/tvDriverName"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginTop="2dp">
+                        <ImageView android:layout_width="14dp" android:layout_height="14dp"
+                            android:src="@drawable/ic_star"
+                            android:layout_marginEnd="3dp"/>
+                        <TextView android:id="@+id/tvDriverRating"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/nexaOrange" android:textSize="13sp"
+                            android:textStyle="bold" android:layout_marginEnd="8dp"/>
+                        <TextView android:id="@+id/tvCarInfo"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Call + Chat buttons -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCall"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:layout_marginEnd="8dp"
+                    app:icon="@drawable/ic_phone"
+                    style="@style/Widget.NexaCity.Button.Outlined"
+                    android:text=""/>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnChat"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    app:icon="@drawable/ic_chat"
+                    style="@style/Widget.NexaCity.Button.Outlined"
+                    android:text=""/>
+            </LinearLayout>
+
+            <!-- Car number plate -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                style="@style/Widget.NexaCity.Card.Small">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:padding="12dp">
+                    <ImageView android:layout_width="32dp" android:layout_height="32dp"
+                        android:src="@drawable/ic_car"
+                        android:layout_marginEnd="12dp"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvCarModel"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Headline"/>
+                        <TextView android:id="@+id/tvCarColor"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
+                    </LinearLayout>
+                    <TextView android:id="@+id/tvCarPlate"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:background="@drawable/bg_plate"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="16sp" android:textStyle="bold"
+                        android:paddingHorizontal="12dp" android:paddingVertical="6dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Cancel button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancel"
+                android:layout_width="match_parent" android:layout_height="52dp"
+                android:text="Отменить поездку"
+                style="@style/Widget.NexaCity.Button.Destructive"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

@@ -1,0 +1,16 @@
+﻿# Gradle
+.gradle/
+build/
+*/build/
+**/.gradle/
+**/build/
+
+# Android
+*.apk
+*.aab
+local.properties
+.idea/
+
+# Server
+server_clean/server/.gradle/
+server_clean/server/build/

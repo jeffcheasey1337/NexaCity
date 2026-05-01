@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bgPrimary">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:contentScrim="@color/bgPrimary">
+
+            <!-- Banner image -->
+            <ImageView android:id="@+id/ivBanner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_restaurant_placeholder"
+                app:layout_collapseMode="parallax"/>
+
+            <!-- Dark gradient over banner -->
+            <View android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/gradient_banner_bottom"/>
+
+            <!-- Toolbar with back button -->
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"
+                app:navigationIcon="@drawable/ic_back_circle"
+                android:background="@android:color/transparent"/>
+
+            <!-- Restaurant info overlay -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_gravity="bottom" android:padding="16dp">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivLogo"
+                    android:layout_width="56dp" android:layout_height="56dp"
+                    android:src="@drawable/ic_restaurant_placeholder"
+                    android:layout_marginEnd="12dp"/>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/tvName"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.NexaCity.Title3"
+                        android:textColor="@color/white"/>
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginTop="4dp">
+                        <TextView android:id="@+id/tvRating"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/nexaOrange" android:textSize="13sp"
+                            android:textStyle="bold" android:layout_marginEnd="8dp"/>
+                        <TextView android:id="@+id/tvDelivery"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textColor="@color/textSecondary" android:textSize="13sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text=" • " android:textColor="@color/textTertiary" android:textSize="13sp"/>
+                        <TextView android:id="@+id/tvStatus"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textSize="13sp" android:textStyle="bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+        <!-- Category tabs -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabCategories"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/bgPrimary"
+            app:tabTextColor="@color/textSecondary"
+            app:tabSelectedTextColor="@color/nexaBlue"
+            app:tabIndicatorColor="@color/nexaBlue"
+            app:tabIndicatorHeight="2dp"
+            app:tabMode="scrollable"
+            app:tabGravity="start"
+            app:tabPaddingStart="16dp"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Menu items -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMenu"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="100dp"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+
+    <!-- Sticky cart button -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabOrder"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="24dp"
+        android:text="Оформить заказ • 0 ₽"
+        android:visibility="gone"
+        android:backgroundTint="@color/nexaBlue"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

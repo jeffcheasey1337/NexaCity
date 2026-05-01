@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Карта -->
+    <fragment
+        android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- Прогресс загрузки -->
+    <ProgressBar
+        android:id="@+id/progressMap"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="center"
+        android:visibility="gone"/>
+
+    <!-- Верхняя панель: поиск + фильтры -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="52dp"
+        android:paddingHorizontal="16dp"
+        android:layout_gravity="top">
+
+        <!-- Поиск -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            style="@style/Widget.NexaCity.TextField"
+            app:startIconDrawable="@drawable/ic_search"
+            android:hint="Поиск по карте...">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:textColor="@color/textPrimary"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Фильтры -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleSelection="true"
+                app:selectionRequired="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Все"
+                    android:checked="true"
+                    style="@style/Widget.NexaCity.Chip"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipFood"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Еда"
+                    style="@style/Widget.NexaCity.Chip"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRental"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Аренда"
+                    style="@style/Widget.NexaCity.Chip"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipEvents"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="События"
+                    style="@style/Widget.NexaCity.Chip"/>
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- Кнопка "моё местоположение" -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabMyLocation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|bottom"
+        android:layout_margin="16dp"
+        android:layout_marginBottom="160dp"
+        android:src="@drawable/ic_location"
+        app:backgroundTint="@color/glassCardBg"
+        app:tint="@color/nexaBlue"
+        app:elevation="4dp"/>
+
+    <!-- Карточка выбранного объекта -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardMapItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="16dp"
+        android:layout_marginBottom="16dp"
+        android:visibility="gone"
+        style="@style/Widget.NexaCity.Card">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="16dp">
+
+            <!-- Иконка типа -->
+            <LinearLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_chip_blue"
+                android:gravity="center"
+                android:layout_marginEnd="14dp">
+                <ImageView
+                    android:id="@+id/ivMapItemIcon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_location"/>
+            </LinearLayout>
+
+            <!-- Инфо -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tvMapItemTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.NexaCity.Headline"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+                <TextView
+                    android:id="@+id/tvMapItemSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.NexaCity.Caption"
+                    android:layout_marginTop="2dp"/>
+                <TextView
+                    android:id="@+id/tvMapItemExtra"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.NexaCity.Caption"
+                    android:textColor="@color/nexaBlue"
+                    android:layout_marginTop="2dp"/>
+            </LinearLayout>
+
+            <!-- Кнопка перехода -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMapItemOpen"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Открыть"
+                android:layout_marginStart="10dp"
+                style="@style/Widget.NexaCity.Button.Outlined"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

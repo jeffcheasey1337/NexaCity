@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cardPayment"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="12dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tvCardNumber" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvCardExpiry" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/tvCardType" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/ivCardDefault" android:layout_width="24dp"
+            android:layout_height="24dp"/>
+        <Button android:id="@+id/btnDeleteCard" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="X" android:textSize="10sp"/>
+        <Button android:id="@+id/btnSetDefault" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="★" android:textSize="10sp"/>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

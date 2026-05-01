@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Добро пожаловать в NexaCity!</title>
+  <style th:replace="~{email/_layout :: style}"></style>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#0A0A12; font-family:-apple-system,'Helvetica Neue',Arial,sans-serif; color:#FFFFFF; }
+    .wrapper { max-width:600px; margin:0 auto; padding:32px 16px; }
+    .header { text-align:center; padding:32px 0 24px; }
+    .logo-wrap { display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; background:linear-gradient(135deg,#5E5CE6,#007AFF); border-radius:14px; margin-bottom:14px; }
+    .logo-text { font-size:26px; font-weight:800; color:#fff; }
+    .brand-name { font-size:22px; font-weight:700; color:#fff; letter-spacing:-0.5px; }
+    .brand-sub  { font-size:13px; color:#666; margin-top:4px; }
+    .card { background:#1C1C1E; border-radius:20px; padding:32px; border:1px solid rgba(255,255,255,0.08); margin-bottom:24px; }
+    .greeting { font-size:24px; font-weight:700; color:#fff; letter-spacing:-0.5px; margin-bottom:12px; }
+    .body-text { font-size:16px; color:#A1A1AA; line-height:1.7; margin-bottom:16px; }
+    .btn-wrap { text-align:center; margin:28px 0; }
+    .btn { display:inline-block; padding:15px 36px; background:#007AFF; color:#fff !important; text-decoration:none; border-radius:14px; font-size:16px; font-weight:600; }
+    .divider { border:none; border-top:1px solid rgba(255,255,255,0.07); margin:24px 0; }
+    .feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0; }
+    .feature-item { background:#2C2C2E; border-radius:12px; padding:16px; text-align:center; }
+    .feature-icon { font-size:24px; margin-bottom:6px; }
+    .feature-name { font-size:13px; color:#E5E5EA; font-weight:500; }
+    .warning { background:rgba(255,159,10,.1); border:1px solid rgba(255,159,10,.2); border-radius:10px; padding:12px 16px; margin-top:16px; font-size:13px; color:#FF9F0A; }
+    .footer { text-align:center; padding:24px 0 0; }
+    .footer p { font-size:12px; color:#444; line-height:1.8; }
+    .footer a { color:#555; text-decoration:underline; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="logo-wrap"><span class="logo-text">N</span></div>
+    <div class="brand-name">NexaCity</div>
+    <div class="brand-sub">Городская суперплатформа</div>
+  </div>
+
+  <div class="card">
+    <div class="greeting">Привет, <span th:text="${name}">Алексей</span>! 👋</div>
+    <p class="body-text">
+      Добро пожаловать в <strong>NexaCity</strong> — платформу, где можно заказать еду,
+      вызвать такси, купить товары, снять жильё и выучить новую профессию.
+    </p>
+    <p class="body-text">Подтверди email чтобы начать:</p>
+
+    <div class="btn-wrap">
+      <a th:href="${confirmUrl}" class="btn">Подтвердить email</a>
+    </div>
+
+    <hr class="divider"/>
+
+    <p class="body-text" style="margin-bottom:16px;font-size:14px;">Что тебя ждёт:</p>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🛍️</div>
+        <div class="feature-name">Маркетплейс</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🍔</div>
+        <div class="feature-name">Доставка еды</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚗</div>
+        <div class="feature-name">Такси</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📚</div>
+        <div class="feature-name">Обучение</div>
+      </div>
+    </div>
+
+    <div class="warning">
+      ⏱ Ссылка действительна 3 дня. Если ты не регистрировался — просто проигнорируй письмо.
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© <span th:text="${year}">2025</span> NexaCity · <a href="#">Отписаться</a> · <a href="#">Политика</a></p>
+  </div>
+</div>
+</body>
+</html>

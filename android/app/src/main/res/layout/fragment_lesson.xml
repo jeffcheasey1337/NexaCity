@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bgPrimary"
+    android:overScrollMode="never">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ExoPlayer -->
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/playerView"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:background="#000000"
+                app:use_controller="true"
+                app:show_buffering="when_playing"/>
+
+            <!-- Back button over video -->
+            <ImageButton android:id="@+id/btnBack"
+                android:layout_width="36dp" android:layout_height="36dp"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_btn_semi"
+                android:src="@drawable/ic_back" android:padding="8dp"/>
+        </FrameLayout>
+
+        <!-- Shimmer placeholder -->
+        <com.facebook.shimmer.ShimmerFrameLayout
+            android:id="@+id/shimmerLesson"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+                <View android:layout_width="200dp" android:layout_height="16dp"
+                    android:background="@color/glassCardBg" android:layout_marginBottom="8dp"/>
+                <View android:layout_width="match_parent" android:layout_height="12dp"
+                    android:background="@color/glassCardBg" android:layout_marginBottom="6dp"/>
+                <View android:layout_width="match_parent" android:layout_height="12dp"
+                    android:background="@color/glassCardBg"/>
+            </LinearLayout>
+        </com.facebook.shimmer.ShimmerFrameLayout>
+
+        <!-- Content -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+
+            <TextView android:id="@+id/tvLessonNumber"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.NexaCity.Caption"
+                android:layout_marginBottom="4dp"/>
+            <TextView android:id="@+id/tvLessonTitle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.NexaCity.Title2"
+                android:layout_marginBottom="16dp"/>
+            <TextView android:id="@+id/tvLessonContent"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.NexaCity.Body"
+                android:lineSpacingExtra="5dp"
+                android:layout_marginBottom="24dp"/>
+
+            <!-- Quiz -->
+            <LinearLayout android:id="@+id/layoutQuiz"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp" style="@style/Widget.NexaCity.Card">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Проверь себя"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
+                            android:textColor="@color/nexaBlue" android:layout_marginBottom="10dp"/>
+                        <TextView android:id="@+id/tvQuestion"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Headline"
+                            android:layout_marginBottom="16dp"/>
+                        <android.widget.Button android:id="@+id/btnAnswer1"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:layout_marginBottom="8dp" android:textColor="@color/textPrimary"
+                            android:background="@drawable/bg_qty_selector" android:textSize="14sp"/>
+                        <android.widget.Button android:id="@+id/btnAnswer2"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:layout_marginBottom="8dp" android:textColor="@color/textPrimary"
+                            android:background="@drawable/bg_qty_selector" android:textSize="14sp"/>
+                        <android.widget.Button android:id="@+id/btnAnswer3"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:layout_marginBottom="8dp" android:textColor="@color/textPrimary"
+                            android:background="@drawable/bg_qty_selector" android:textSize="14sp"/>
+                        <android.widget.Button android:id="@+id/btnAnswer4"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:textColor="@color/textPrimary"
+                            android:background="@drawable/bg_qty_selector" android:textSize="14sp"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFinishLesson"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:text="Завершить урок" android:visibility="gone"
+                    style="@style/Widget.NexaCity.Button"/>
+            </LinearLayout>
+
+            <!-- Завершено -->
+            <LinearLayout android:id="@+id/layoutCompleted"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center"
+                android:padding="20dp" android:visibility="gone">
+
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/lottieComplete"
+                    android:layout_width="120dp" android:layout_height="120dp"
+                    app:lottie_rawRes="@raw/anim_success"
+                    app:lottie_autoPlay="true" app:lottie_loop="false"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Урок завершён!"
+                    android:textAppearance="@style/TextAppearance.NexaCity.Title2"
+                    android:gravity="center" android:layout_marginBottom="8dp"/>
+
+                <TextView android:id="@+id/tvXpEarned"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/nexaGreen" android:textSize="22sp"
+                    android:textStyle="bold" android:gravity="center"
+                    android:layout_marginBottom="24dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnNextLesson"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:text="Следующий урок"
+                    style="@style/Widget.NexaCity.Button"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBackToCourse"
+                    android:layout_width="match_parent" android:layout_height="52dp"
+                    android:text="К курсу" android:layout_marginTop="10dp"
+                    style="@style/Widget.NexaCity.Button.Outlined"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

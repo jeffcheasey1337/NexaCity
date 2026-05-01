@@ -1,0 +1,11 @@
+package com.nexacity.app.websocket;
+import android.os.Bundle;
+import android.view.*;
+import androidx.annotation.*;
+import androidx.fragment.app.Fragment;
+import com.nexacity.app.R;
+public class WsChatFragment extends Fragment {
+    @Override public View onCreateView(@NonNull LayoutInflater i, ViewGroup c, Bundle s) {
+        return i.inflate(R.layout.fragment_chat, c, false);
+    }
+}

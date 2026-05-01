@@ -1,0 +1,34 @@
+# Добавить в application.yml:
+
+spring:
+  mail:
+    host: smtp.yandex.ru          # или smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}    # задать в env
+    password: ${MAIL_PASSWORD}    # задать в env
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            trust: smtp.yandex.ru
+
+nexacity:
+  mail:
+    from: noreply@nexacity.ru
+    base-url: https://nexacity.ru  # dev: http://localhost:8080
+
+# Для Gmail:
+# host: smtp.gmail.com
+# port: 587
+# username: your@gmail.com
+# password: app-specific-password  (не обычный пароль, а App Password)
+
+# Для локальной разработки — Mailhog (docker):
+# docker run -d -p 1025:1025 -p 8025:8025 mailhog/mailhog
+# host: localhost
+# port: 1025
+# username: test
+# password: test

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NexaCity" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#2979FF</item>
+        <item name="colorPrimaryVariant">#1565C0</item>
+        <item name="colorPrimaryDark">#1565C0</item>
+        <item name="colorSecondary">#2979FF</item>
+        <item name="colorSecondaryVariant">#1565C0</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorAccent">#2979FF</item>
+        <item name="colorSurface">#1E1E1E</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="colorError">#FF3B30</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorControlNormal">#888888</item>
+        <item name="colorControlActivated">#2979FF</item>
+        <item name="colorControlHighlight">#2979FF</item>
+        <item name="android:colorBackground">#121212</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#AAAAAA</item>
+        <item name="android:textColorHint">#888888</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:windowBackground">#121212</item>
+    </style>
+
+    <style name="AppTheme" parent="Theme.NexaCity"/>
+    <style name="NexaTextField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">#555555</item>
+        <item name="hintTextColor">#888888</item>
+        <item name="android:textColorHint">#888888</item>
+    </style>
+    <style name="Widget.NexaCity.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.NexaCity.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.NexaCity.Button.Destructive" parent="Widget.MaterialComponents.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">#FF3B30</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.NexaCity.TextField" parent="NexaTextField"/>
+    <style name="Widget.NexaCity.Chip" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="Widget.NexaCity.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">#1E1E1E</item>
+    </style>
+    <style name="Widget.NexaCity.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+    <style name="Widget.NexaCity.Card.Small" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardElevation">1dp</item>
+    </style>
+    <style name="Widget.NexaCity.Card.Large" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">4dp</item>
+    </style>
+    <style name="TextAppearance.NexaCity.LargeTitle" parent="TextAppearance.MaterialComponents.Headline3">
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Title1" parent="TextAppearance.MaterialComponents.Headline4">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Title2" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Title3" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Headline" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Subheadline" parent="TextAppearance.MaterialComponents.Subtitle2">
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Footnote" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textSize">17sp</item>
+    </style>
+    <style name="TextAppearance.NexaCity.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

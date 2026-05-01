@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/navigation/nav_graph.xml -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <!-- в”Ђв”Ђ HOME в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/homeFragment"
+        android:name="com.nexacity.app.ui.home.HomeFragment"
+        android:label="Р“Р»Р°РІРЅР°СЏ">
+        <action android:id="@+id/action_home_to_market"  app:destination="@id/marketFragment"/>
+        <action android:id="@+id/action_home_to_food"    app:destination="@id/foodFragment"/>
+        <action android:id="@+id/action_home_to_taxi"    app:destination="@id/taxiFragment"/>
+        <action android:id="@+id/action_home_to_events"  app:destination="@id/eventsFragment"/>
+        <action android:id="@+id/action_home_to_edu"     app:destination="@id/educationFragment"/>
+        <action android:id="@+id/action_home_to_rental"  app:destination="@id/rentalFragment"/>
+        <action android:id="@+id/action_home_to_social"  app:destination="@id/socialFragment"/>
+        <action android:id="@+id/action_home_to_product" app:destination="@id/productDetailFragment">
+            <argument android:name="productId" app:argType="long"/>
+        </action>
+        <action android:id="@+id/action_home_to_order" app:destination="@id/orderDetailFragment">
+            <argument android:name="orderId" app:argType="long"/>
+        </action>
+    </fragment>
+
+    <!-- в”Ђв”Ђ MARKET в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/marketFragment"
+        android:name="com.nexacity.app.ui.market.MarketFragment">
+        <action android:id="@+id/action_market_to_product" app:destination="@id/productDetailFragment">
+            <argument android:name="productId" app:argType="long"/>
+        </action>
+        <action android:id="@+id/action_market_to_cart" app:destination="@id/cartFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/productDetailFragment"
+        android:name="com.nexacity.app.ui.market.ProductDetailFragment">
+        <argument android:name="productId" app:argType="long"/>
+        <action android:id="@+id/action_product_to_cart"    app:destination="@id/cartFragment"/>
+        <action android:id="@+id/action_product_to_reviews" app:destination="@id/reviewsFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/cartFragment"
+        android:name="com.nexacity.app.ui.market.CartFragment">
+        <action android:id="@+id/action_cart_to_checkout" app:destination="@id/checkoutFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/checkoutFragment"
+        android:name="com.nexacity.app.ui.market.CheckoutFragment">
+        <action android:id="@+id/action_checkout_to_success" app:destination="@id/orderSuccessFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/orderSuccessFragment"
+        android:name="com.nexacity.app.ui.order.OrderSuccessFragment"/>
+
+    <!-- в”Ђв”Ђ FOOD в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/foodFragment"
+        android:name="com.nexacity.app.ui.food.FoodFragment">
+        <action android:id="@+id/action_food_to_restaurant" app:destination="@id/restaurantFragment">
+            <argument android:name="restaurantId" app:argType="long"/>
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/restaurantFragment"
+        android:name="com.nexacity.app.ui.food.RestaurantFragment">
+        <argument android:name="restaurantId" app:argType="long"/>
+        <action android:id="@+id/action_restaurant_to_tracking" app:destination="@id/orderTrackingFragment">
+            <argument android:name="orderId" app:argType="long"/>
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/orderTrackingFragment"
+        android:name="com.nexacity.app.ui.food.OrderTrackingFragment">
+        <argument android:name="orderId" app:argType="long"/>
+    </fragment>
+
+    <!-- в”Ђв”Ђ TAXI в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/taxiFragment"
+        android:name="com.nexacity.app.ui.taxi.TaxiFragment">
+        <action android:id="@+id/action_taxi_to_ride" app:destination="@id/rideTrackingFragment">
+            <argument android:name="rideId" app:argType="long"/>
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/rideTrackingFragment"
+        android:name="com.nexacity.app.ui.taxi.RideTrackingFragment">
+        <argument android:name="rideId" app:argType="long"/>
+    </fragment>
+
+    <!-- в”Ђв”Ђ EVENTS в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/eventsFragment"
+        android:name="com.nexacity.app.ui.events.EventsFragment">
+        <action android:id="@+id/action_events_to_detail" app:destination="@id/eventDetailFragment">
+            <argument android:name="eventId" app:argType="long"/>
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/eventDetailFragment"
+        android:name="com.nexacity.app.ui.events.EventDetailFragment">
+        <argument android:name="eventId" app:argType="long"/>
+        <action android:id="@+id/action_event_to_tickets" app:destination="@id/myTicketsFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/myTicketsFragment"
+        android:name="com.nexacity.app.ui.events.MyTicketsFragment"/>
+
+    <!-- в”Ђв”Ђ EDUCATION в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/educationFragment"
+        android:name="com.nexacity.app.ui.edu.EducationFragment">
+        <action android:id="@+id/action_edu_to_course" app:destination="@id/courseDetailFragment">
+            <argument android:name="courseId" app:argType="long"/>
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/courseDetailFragment"
+        android:name="com.nexacity.app.ui.edu.CourseDetailFragment">
+        <argument android:name="courseId" app:argType="long"/>
+        <action android:id="@+id/action_course_to_lesson" app:destination="@id/lessonFragment">
+            <argument android:name="lessonId" app:argType="long"/>
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/lessonFragment"
+        android:name="com.nexacity.app.ui.edu.LessonFragment">
+        <argument android:name="lessonId" app:argType="long"/>
+    </fragment>
+
+    <!-- в”Ђв”Ђ RENTAL в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/rentalFragment"
+        android:name="com.nexacity.app.ui.rental.RentalFragment">
+        <action android:id="@+id/action_rental_to_detail" app:destination="@id/rentalDetailFragment">
+            <argument android:name="rentalId" app:argType="long"/>
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/rentalDetailFragment"
+        android:name="com.nexacity.app.ui.rental.RentalDetailFragment">
+        <argument android:name="rentalId" app:argType="long"/>
+    </fragment>
+
+    <!-- в”Ђв”Ђ SOCIAL в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/socialFragment"
+        android:name="com.nexacity.app.ui.social.SocialFragment">
+        <action android:id="@+id/action_social_to_post" app:destination="@id/postDetailFragment">
+            <argument android:name="postId" app:argType="long"/>
+        </action>
+        <action android:id="@+id/action_social_to_chat" app:destination="@id/chatFragment">
+            <argument android:name="chatId" app:argType="long"/>
+        </action>
+        <action android:id="@+id/action_social_to_profile" app:destination="@id/userProfileFragment">
+            <argument android:name="userId" app:argType="long"/>
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/postDetailFragment"
+        android:name="com.nexacity.app.ui.social.PostDetailFragment">
+        <argument android:name="postId" app:argType="long"/>
+    </fragment>
+
+    <fragment android:id="@+id/chatFragment"
+        android:name="com.nexacity.app.ui.chat.ChatFragment">
+        <argument android:name="chatId" app:argType="long"/>
+    </fragment>
+
+    <fragment android:id="@+id/userProfileFragment"
+        android:name="com.nexacity.app.ui.profile.UserProfileFragment">
+        <argument android:name="userId" app:argType="long"/>
+    </fragment>
+
+    <!-- в”Ђв”Ђ PROFILE в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/profileFragment"
+        android:name="com.nexacity.app.ui.profile.ProfileFragment">
+        <action android:id="@+id/action_profile_to_orders"   app:destination="@id/myOrdersFragment"/>
+        <action android:id="@+id/action_profile_to_settings" app:destination="@id/settingsFragment"/>
+        <action android:id="@+id/action_profile_to_payment"  app:destination="@id/paymentFragment"/>
+        <action android:id="@+id/action_profile_to_admin"    app:destination="@id/adminFragment"/>
+        <action android:id="@+id/action_profile_to_favorites" app:destination="@id/favoritesFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/myOrdersFragment"
+        android:name="com.nexacity.app.ui.profile.MyOrdersFragment"/>
+    <fragment android:id="@+id/settingsFragment"
+        android:name="com.nexacity.app.ui.profile.SettingsFragment"/>
+    <fragment android:id="@+id/paymentFragment"
+        android:name="com.nexacity.app.ui.profile.PaymentFragment"/>
+    <fragment android:id="@+id/favoritesFragment"
+        android:name="com.nexacity.app.ui.profile.FavoritesFragment"/>
+
+    <!-- в”Ђв”Ђ ADMIN в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/adminFragment"
+        android:name="com.nexacity.app.ui.admin.AdminFragment">
+        <action android:id="@+id/action_admin_to_users"   app:destination="@id/adminUsersFragment"/>
+        <action android:id="@+id/action_admin_to_orders"  app:destination="@id/adminOrdersFragment"/>
+        <action android:id="@+id/action_admin_to_sellers" app:destination="@id/adminSellersFragment"/>
+        <action android:id="@+id/action_admin_to_stats"   app:destination="@id/adminStatsFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/adminUsersFragment"
+        android:name="com.nexacity.app.ui.admin.AdminUsersFragment"/>
+    <fragment android:id="@+id/adminOrdersFragment"
+        android:name="com.nexacity.app.ui.admin.AdminOrdersFragment"/>
+    <fragment android:id="@+id/adminSellersFragment"
+        android:name="com.nexacity.app.ui.admin.AdminSellersFragment"/>
+    <fragment android:id="@+id/adminStatsFragment"
+        android:name="com.nexacity.app.ui.admin.AdminStatsFragment"/>
+
+    <!-- в”Ђв”Ђ SHARED в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ -->
+    <fragment android:id="@+id/orderDetailFragment"
+        android:name="com.nexacity.app.ui.order.OrderDetailFragment">
+        <argument android:name="orderId" app:argType="long"/>
+    </fragment>
+    <fragment android:id="@+id/reviewsFragment"
+        android:name="com.nexacity.app.ui.market.ReviewsFragment"/>
+    <fragment android:id="@+id/notificationsFragment"
+        android:name="com.nexacity.app.ui.NotificationsFragment"/>
+    <fragment android:id="@+id/searchFragment"
+        android:name="com.nexacity.app.ui.SearchFragment"/>
+
+    <fragment android:id="@+id/mapFragment"
+        android:name="com.nexacity.app.ui.map.MapFragment"
+        android:label="Карта">
+        <action android:id="@+id/action_map_to_restaurant"
+            app:destination="@id/restaurantDetailFragment"/>
+    </fragment>
+    <fragment android:id="@+id/restaurantDetailFragment"
+        android:name="com.nexacity.app.ui.food.RestaurantFragment"
+        android:label="Ресторан"/>
+</navigation>

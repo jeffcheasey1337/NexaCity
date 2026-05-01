@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexaCity</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#0A0A12; font-family:-apple-system,'Helvetica Neue',Arial,sans-serif; color:#FFFFFF; }
+    .wrapper { max-width:600px; margin:0 auto; padding:32px 16px; }
+
+    /* Header */
+    .header { text-align:center; padding:32px 0 24px; }
+    .logo-wrap { display:inline-flex; align-items:center; justify-content:center;
+                 width:56px; height:56px; background:linear-gradient(135deg,#5E5CE6,#007AFF);
+                 border-radius:14px; margin-bottom:14px; }
+    .logo-text { font-size:26px; font-weight:800; color:#fff; }
+    .brand-name { font-size:22px; font-weight:700; color:#fff; letter-spacing:-0.5px; }
+    .brand-sub  { font-size:13px; color:#666; margin-top:4px; }
+
+    /* Card */
+    .card { background:#1C1C1E; border-radius:20px; padding:32px;
+            border:1px solid rgba(255,255,255,0.08); margin-bottom:24px; }
+
+    /* Typography */
+    .greeting { font-size:24px; font-weight:700; color:#fff;
+                letter-spacing:-0.5px; margin-bottom:12px; }
+    .body-text { font-size:16px; color:#A1A1AA; line-height:1.7; margin-bottom:16px; }
+    .body-text strong { color:#fff; }
+    .highlight { color:#007AFF; font-weight:600; }
+
+    /* Button */
+    .btn-wrap { text-align:center; margin:28px 0; }
+    .btn { display:inline-block; padding:15px 36px;
+           background:#007AFF; color:#fff !important; text-decoration:none;
+           border-radius:14px; font-size:16px; font-weight:600;
+           letter-spacing:-0.2px; }
+
+    /* Divider */
+    .divider { border:none; border-top:1px solid rgba(255,255,255,0.07); margin:24px 0; }
+
+    /* Info table */
+    .info-table { width:100%; border-collapse:collapse; }
+    .info-table td { padding:10px 0; font-size:14px;
+                     border-bottom:1px solid rgba(255,255,255,0.06); }
+    .info-table td:first-child { color:#A1A1AA; width:45%; }
+    .info-table td:last-child  { color:#fff; font-weight:500; text-align:right; }
+    .info-table tr:last-child td { border-bottom:none; }
+
+    /* Total row */
+    .total-row td { font-size:17px !important; font-weight:700 !important;
+                    color:#30D158 !important; border-top:1px solid rgba(255,255,255,0.1) !important;
+                    padding-top:16px !important; }
+
+    /* Items list */
+    .item-row { display:flex; justify-content:space-between; align-items:center;
+                padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06);
+                font-size:14px; }
+    .item-row:last-child { border-bottom:none; }
+    .item-name { color:#E5E5EA; }
+    .item-qty  { color:#666; font-size:13px; }
+    .item-price{ color:#fff; font-weight:500; }
+
+    /* Badge */
+    .badge { display:inline-block; padding:4px 12px; border-radius:20px;
+             font-size:12px; font-weight:600; }
+    .badge-blue   { background:rgba(0,122,255,.2);   color:#5AC8FA; }
+    .badge-green  { background:rgba(48,209,88,.2);   color:#30D158; }
+    .badge-orange { background:rgba(255,159,10,.2);  color:#FF9F0A; }
+    .badge-purple { background:rgba(94,92,230,.2);   color:#9B97FF; }
+
+    /* Code block */
+    .code-block { background:#2C2C2E; border-radius:10px; padding:16px 20px;
+                  text-align:center; margin:20px 0; }
+    .code-text { font-family:monospace; font-size:22px; font-weight:700;
+                 color:#fff; letter-spacing:3px; }
+
+    /* Warning */
+    .warning { background:rgba(255,159,10,.1); border:1px solid rgba(255,159,10,.2);
+               border-radius:10px; padding:12px 16px; margin-top:16px;
+               font-size:13px; color:#FF9F0A; }
+
+    /* Footer */
+    .footer { text-align:center; padding:24px 0 0; }
+    .footer p { font-size:12px; color:#444; line-height:1.8; }
+    .footer a { color:#555; text-decoration:underline; }
+    .social-links { margin:16px 0; }
+    .social-links a { display:inline-block; margin:0 6px; font-size:12px; color:#555; text-decoration:none; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-wrap"><span class="logo-text">N</span></div>
+    <div class="brand-name">NexaCity</div>
+    <div class="brand-sub">Городская суперплатформа</div>
+  </div>
+
+  <!-- Content slot — переопределяется в каждом шаблоне -->
+  <div th:fragment="content"><!-- Переопределяется --></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <hr class="divider"/>
+    <div class="social-links">
+      <a href="#">Маркет</a>
+      <a href="#">Еда</a>
+      <a href="#">Такси</a>
+      <a href="#">Поддержка</a>
+    </div>
+    <p>© <span th:text="${year}">2025</span> NexaCity. Все права защищены.<br/>
+       Москва, Россия<br/>
+       <a href="#">Отписаться от рассылки</a> · <a href="#">Политика конфиденциальности</a></p>
+  </div>
+
+</div>
+</body>
+</html>

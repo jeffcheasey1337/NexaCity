@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nexaBlue">#2979FF</color>
+    <color name="nexaGreen">#34C759</color>
+    <color name="nexaOrange">#FF9500</color>
+    <color name="nexaRed">#FF3B30</color>
+    <color name="nexaDark">#121212</color>
+    <color name="nexaSurface">#1E1E1E</color>
+    <color name="nexaTextPrimary">#FFFFFF</color>
+    <color name="nexaTextSecondary">#888888</color>
+    <color name="design_default_color_surface">#1E1E1E</color>
+</resources>

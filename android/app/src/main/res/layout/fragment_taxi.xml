@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fragment_taxi.xml -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bgPrimary">
+
+    <!-- Google Map — full screen -->
+    <fragment android:id="@+id/mapFragment"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- Top search bar (floating) -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_gravity="top"
+        android:paddingTop="56dp"
+        android:paddingHorizontal="16dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/Widget.NexaCity.Card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="14px">
+
+                <!-- From -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+                    <View android:layout_width="10dp" android:layout_height="10dp"
+                        android:background="@drawable/circle_green"
+                        android:layout_marginEnd="12dp"/>
+                    <TextView android:id="@+id/tvFrom"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Моё местоположение"
+                        android:textColor="@color/textSecondary"
+                        android:textSize="15sp"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                    android:background="@color/glassBorder" android:layout_marginBottom="10dp"/>
+
+                <!-- To -->
+                <LinearLayout android:id="@+id/btnTo"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <View android:layout_width="10dp" android:layout_height="10dp"
+                        android:background="@drawable/square_red"
+                        android:layout_marginEnd="12dp"/>
+                    <TextView android:id="@+id/tvTo"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Куда едем?"
+                        android:textColor="@color/textTertiary"
+                        android:textSize="15sp"/>
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                        android:src="@drawable/ic_search"
+                        android:alpha="0.5"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- Bottom sheet — car class + book button -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:paddingBottom="24dp"
+        android:paddingHorizontal="16dp">
+
+        <!-- Car class cards horizontal -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCarClasses"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="0dp"/>
+
+        <!-- Price + ETA row -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/tvPrice"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="249 ₽"
+                    android:textAppearance="@style/TextAppearance.NexaCity.Title2"
+                    android:textColor="@color/nexaGreen"/>
+                <TextView android:id="@+id/tvEta"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Водитель через 5 мин"
+                    android:textAppearance="@style/TextAppearance.NexaCity.Caption"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvDistance"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="3.2 км"
+                android:textAppearance="@style/TextAppearance.NexaCity.Subheadline"/>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBook"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:text="Вызвать такси"
+            style="@style/Widget.NexaCity.Button"/>
+    </LinearLayout>
+
+</FrameLayout>

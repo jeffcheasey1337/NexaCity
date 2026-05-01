@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/values-night/themes.xml -->
+<resources>
+    <!-- Базовая тёмная тема -->
+    <style name="Theme.NexaCity" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Цвета Material -->
+        <item name="colorPrimary">@color/nexaBlue</item>
+        <item name="colorPrimaryVariant">@color/nexaPurple</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/nexaGreen</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Поверхности -->
+        <item name="android:colorBackground">@color/bgPrimary</item>
+        <item name="colorSurface">@color/bgSecondary</item>
+        <item name="colorOnSurface">@color/textPrimary</item>
+        <item name="colorOnBackground">@color/textPrimary</item>
+
+        <!-- Статус-бар и навигация -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- Edge-to-edge -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+
+        <!-- Шрифт -->
+        <item name="fontFamily">@font/sf_pro_display</item>
+        <item name="android:fontFamily">@font/sf_pro_display</item>
+
+        <!-- Material компоненты -->
+        <item name="materialButtonStyle">@style/Widget.NexaCity.Button</item>
+        <item name="textInputStyle">@style/Widget.NexaCity.TextField</item>
+        <item name="chipStyle">@style/Widget.NexaCity.Chip</item>
+        <item name="bottomNavigationStyle">@style/Widget.NexaCity.BottomNav</item>
+
+        <!-- Ripple -->
+        <item name="colorControlHighlight">#1AFFFFFF</item>
+        <item name="android:colorControlHighlight">#1AFFFFFF</item>
+    </style>
+
+    <!-- Splash Screen — тёмный -->
+    <style name="Theme.NexaCity.SplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/bgPrimary</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_logo</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/nexaBlue</item>
+        <item name="postSplashScreenTheme">@style/Theme.NexaCity</item>
+    </style>
+</resources>

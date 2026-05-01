@@ -1,0 +1,11 @@
+# server/.dockerignore
+.gradle
+build/
+.idea/
+*.iml
+*.iws
+out/
+src/test/
+.env
+*.log
+Dockerfile.dev

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
+     activity_login.xml
+в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bgPrimary">
+
+    <View android:layout_width="360dp" android:layout_height="360dp"
+        android:layout_gravity="top|center_horizontal" android:translationY="-120dp"
+        android:background="@drawable/blob_purple" android:alpha="0.5"/>
+    <View android:layout_width="280dp" android:layout_height="280dp"
+        android:layout_gravity="bottom|end" android:translationY="80dp"
+        android:background="@drawable/blob_blue" android:alpha="0.4"/>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:fillViewport="true" android:overScrollMode="never">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center"
+            android:paddingHorizontal="24dp" android:paddingVertical="64dp">
+
+            <!-- Logo block -->
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center"
+                android:layout_marginBottom="40dp">
+                <ImageView android:id="@+id/ivLogo"
+                    android:layout_width="72dp" android:layout_height="72dp"
+                    android:src="@drawable/ic_logo" android:layout_marginBottom="16dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="NexaCity"
+                    android:textAppearance="@style/TextAppearance.NexaCity.LargeTitle"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Р“РѕСЂРѕРґСЃРєР°СЏ СЃСѓРїРµСЂРїР»Р°С‚С„РѕСЂРјР°"
+                    android:textAppearance="@style/TextAppearance.NexaCity.Subheadline"
+                    android:gravity="center" android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <!-- Input card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" style="@style/Widget.NexaCity.Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilEmail"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp" android:hint="Email"
+                        style="@style/Widget.NexaCity.TextField"
+                        app:startIconDrawable="@drawable/ic_email">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etEmail"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="textEmailAddress" android:imeOptions="actionNext"
+                            android:textColor="@color/textPrimary"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilPassword"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:hint="РџР°СЂРѕР»СЊ" style="@style/Widget.NexaCity.TextField"
+                        app:startIconDrawable="@drawable/ic_lock"
+                        app:endIconMode="password_toggle">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPassword"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="textPassword" android:imeOptions="actionDone"
+                            android:textColor="@color/textPrimary"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView android:id="@+id/tvForgotPassword"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="end" android:text="Р—Р°Р±С‹Р»Рё РїР°СЂРѕР»СЊ?"
+                        android:textColor="@color/nexaBlue" android:textSize="14sp"
+                        android:paddingVertical="8dp"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLogin"
+                        android:layout_width="match_parent" android:layout_height="56dp"
+                        android:text="Р’РѕР№С‚Рё" style="@style/Widget.NexaCity.Button"/>
+
+                    <ProgressBar android:id="@+id/progressBar"
+                        android:layout_width="36dp" android:layout_height="36dp"
+                        android:layout_gravity="center" android:layout_marginTop="8dp"
+                        android:visibility="gone"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Divider -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginVertical="12dp">
+                <View android:layout_width="0dp" android:layout_height="0.5dp"
+                    android:layout_weight="1" android:background="@color/glassBorder"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="  РёР»Рё  " android:textColor="@color/textTertiary" android:textSize="13sp"/>
+                <View android:layout_width="0dp" android:layout_height="0.5dp"
+                    android:layout_weight="1" android:background="@color/glassBorder"/>
+            </LinearLayout>
+
+            <!-- Social buttons -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="24dp">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGoogle"
+                    android:layout_width="0dp" android:layout_height="52dp"
+                    android:layout_weight="1" android:layout_marginEnd="8dp"
+                    android:text="Google" style="@style/Widget.NexaCity.Button.Outlined"
+                    app:icon="@drawable/ic_google" app:iconGravity="textStart"/>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFaceId"
+                    android:layout_width="0dp" android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:text="Face ID" style="@style/Widget.NexaCity.Button.Outlined"
+                    app:icon="@drawable/ic_face_id" app:iconGravity="textStart"/>
+            </LinearLayout>
+
+            <!-- Register link -->
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="РќРµС‚ Р°РєРєР°СѓРЅС‚Р°? " android:textColor="@color/textSecondary"
+                    android:textSize="16sp"/>
+                <TextView android:id="@+id/tvRegister"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°С‚СЊСЃСЏ"
+                    android:textColor="@color/nexaBlue" android:textSize="16sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

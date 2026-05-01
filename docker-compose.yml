@@ -1,0 +1,164 @@
+version: '3.9'
+
+# ════════════════════════════════════════════════════════
+# NexaCity — Docker Compose
+# Сервисы: api, postgres, redis, nginx, mailhog
+# ════════════════════════════════════════════════════════
+
+networks:
+  nexacity-net:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:
+  logs-data:
+  nginx-certs:
+
+services:
+
+  # ── PostgreSQL 15 ──────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: nexacity-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       ${POSTGRES_DB:-nexacity}
+      POSTGRES_USER:     ${POSTGRES_USER:-nexacity}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexacity_secret}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/00_init.sql:ro
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    networks:
+      - nexacity-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nexacity} -d ${POSTGRES_DB:-nexacity}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ── Redis 7 ────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: nexacity-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --requirepass ${REDIS_PASSWORD:-redis_secret}
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --save 60 1
+      --loglevel warning
+    volumes:
+      - redis-data:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    networks:
+      - nexacity-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-redis_secret}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Spring Boot API ────────────────────────────────────
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: nexacity-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      # Database
+      SPRING_DATASOURCE_URL:      jdbc:postgresql://postgres:5432/${POSTGRES_DB:-nexacity}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-nexacity}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-nexacity_secret}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+      # Redis
+      SPRING_DATA_REDIS_HOST:     redis
+      SPRING_DATA_REDIS_PORT:     6379
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_secret}
+
+      # JWT
+      NEXACITY_JWT_SECRET:              ${JWT_SECRET:-nexacity-secret-key-min-32-chars-here}
+      NEXACITY_JWT_ACCESS_EXPIRATION:   ${JWT_ACCESS_EXP:-86400000}
+      NEXACITY_JWT_REFRESH_EXPIRATION:  ${JWT_REFRESH_EXP:-2592000000}
+
+      # Mail
+      SPRING_MAIL_HOST:     ${MAIL_HOST:-mailhog}
+      SPRING_MAIL_PORT:     ${MAIL_PORT:-1025}
+      SPRING_MAIL_USERNAME: ${MAIL_USERNAME:-noreply@nexacity.ru}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      NEXACITY_MAIL_FROM:   ${MAIL_FROM:-noreply@nexacity.ru}
+      NEXACITY_MAIL_BASE_URL: ${APP_BASE_URL:-http://localhost}
+
+      # Firebase (путь к json внутри контейнера)
+      NEXACITY_FIREBASE_CREDENTIALS_PATH: /app/config/firebase-service-account.json
+
+      # App
+      SERVER_PORT: 8080
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILE:-prod}
+      JAVA_OPTS: >-
+        -XX:+UseContainerSupport
+        -XX:MaxRAMPercentage=75.0
+        -XX:+UseG1GC
+    volumes:
+      - logs-data:/app/logs
+      - ./docker/firebase-service-account.json:/app/config/firebase-service-account.json:ro
+    ports:
+      - "${API_PORT:-8080}:8080"
+    networks:
+      - nexacity-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  # ── Nginx — reverse proxy + SSL ────────────────────────
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: nexacity-nginx
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d:ro
+      - nginx-certs:/etc/nginx/certs
+      - logs-data:/var/log/nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - nexacity-net
+
+  # ── Mailhog — локальный SMTP для разработки ─────────────
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: nexacity-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Web UI → http://localhost:8025
+    networks:
+      - nexacity-net
+    profiles:
+      - dev           # только в dev профиле

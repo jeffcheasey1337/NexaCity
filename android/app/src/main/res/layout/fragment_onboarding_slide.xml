@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:paddingHorizontal="32dp" android:paddingTop="60dp">
+
+    <!-- Lottie анимация -->
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottieSlide"
+        android:layout_width="260dp" android:layout_height="260dp"
+        app:lottie_autoPlay="true" app:lottie_loop="true"
+        android:layout_marginBottom="40dp"/>
+
+    <!-- Заголовок -->
+    <TextView android:id="@+id/tvSlideTitle"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="28sp" android:textStyle="bold"
+        android:textColor="@color/textPrimary"
+        android:gravity="center" android:letterSpacing="-0.02"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Подзаголовок -->
+    <TextView android:id="@+id/tvSlideSubtitle"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="16sp" android:lineSpacingExtra="5dp"
+        android:textColor="@color/textSecondary"
+        android:gravity="center"/>
+
+</LinearLayout>

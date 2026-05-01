@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bgPrimary">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:paddingTop="20dp"
+        app:title="Сервисы и провайдеры"
+        app:navigationIcon="@drawable/ic_back"/>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:overScrollMode="never">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="32dp">
+
+            <!-- ── КАРТЫ ── -->
+            <include layout="@layout/item_service_section"
+                android:id="@+id/sectionMaps"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="4dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioMapsGoogle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Google Maps"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioMapsYandex"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Яндекс Карты"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                        <ImageButton android:id="@+id/btnMapsInfo"
+                            android:layout_width="32dp" android:layout_height="32dp"
+                            android:background="@android:color/transparent"
+                            android:src="@drawable/ic_notification"
+                            android:contentDescription="Подробнее"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── НАВИГАЦИЯ ── -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Навигация и маршруты"
+                android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
+                android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
+                android:paddingStart="4dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="4dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioNavGoogle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Google Маршруты"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioNavYandex"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Яндекс Навигатор"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                        <ImageButton android:id="@+id/btnNavInfo"
+                            android:layout_width="32dp" android:layout_height="32dp"
+                            android:background="@android:color/transparent"
+                            android:src="@drawable/ic_notification"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── ПЛАТЕЖИ ── -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Платёжный сервис"
+                android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
+                android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
+                android:paddingStart="4dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="4dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioPayYoo"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="ЮКасса"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Рекомендуется" android:textSize="11sp"
+                            android:textColor="@color/nexaGreen" android:layout_marginEnd="8dp"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioPaySber"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="SberPay"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioPayTinkoff"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Tinkoff Pay"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                        <ImageButton android:id="@+id/btnPayInfo"
+                            android:layout_width="32dp" android:layout_height="32dp"
+                            android:background="@android:color/transparent"
+                            android:src="@drawable/ic_notification"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── ГОЛОСОВОЙ ПОИСК ── -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Распознавание речи"
+                android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
+                android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
+                android:paddingStart="4dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="4dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioSpeechGoogle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Google Speech"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioSpeechYandex"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Яндекс SpeechKit"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                        <ImageButton android:id="@+id/btnSpeechInfo"
+                            android:layout_width="32dp" android:layout_height="32dp"
+                            android:background="@android:color/transparent"
+                            android:src="@drawable/ic_notification"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── АНАЛИТИКА ── -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Аналитика"
+                android:textAppearance="@style/TextAppearance.NexaCity.Footnote"
+                android:textColor="@color/textSecondary" android:layout_marginBottom="8dp"
+                android:paddingStart="4dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp" style="@style/Widget.NexaCity.Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="4dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioAnalyticsFirebase"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Firebase Analytics"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioAnalyticsAppmetrica"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Яндекс AppMetrica"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="0.5dp"
+                        android:background="@color/glassBorder" android:layout_marginStart="48dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="54dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingHorizontal="12dp">
+                        <RadioButton android:id="@+id/radioAnalyticsBoth"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Оба сервиса"
+                            android:textAppearance="@style/TextAppearance.NexaCity.Body"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Рекомендуется" android:textSize="11sp"
+                            android:textColor="@color/nexaGreen" android:layout_marginEnd="4dp"/>
+                        <ImageButton android:id="@+id/btnAnalyticsInfo"
+                            android:layout_width="32dp" android:layout_height="32dp"
+                            android:background="@android:color/transparent"
+                            android:src="@drawable/ic_notification"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Сноска -->
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Некоторые сервисы требуют отдельного ключа API. Все настройки применяются немедленно."
+                android:textAppearance="@style/TextAppearance.NexaCity.Caption"
+                android:textColor="@color/textTertiary"
+                android:gravity="center" android:padding="8dp"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

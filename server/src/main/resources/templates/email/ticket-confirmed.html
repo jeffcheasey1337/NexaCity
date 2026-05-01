@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ваш билет</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}body{background:#0A0A12;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:#fff}.wrapper{max-width:600px;margin:0 auto;padding:32px 16px}.header{text-align:center;padding:32px 0 24px}.logo-wrap{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:linear-gradient(135deg,#5E5CE6,#007AFF);border-radius:14px;margin-bottom:14px}.logo-text{font-size:26px;font-weight:800;color:#fff}.brand-name{font-size:22px;font-weight:700}.brand-sub{font-size:13px;color:#666;margin-top:4px}.ticket{background:linear-gradient(135deg,#1C1C2E 0%,#2A1C3A 100%);border-radius:20px;padding:28px;border:1px solid rgba(94,92,230,.3);margin-bottom:16px;position:relative;overflow:hidden}.ticket::before{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:rgba(94,92,230,.15);border-radius:50%}.event-title{font-size:22px;font-weight:700;color:#fff;margin-bottom:8px}.event-meta{font-size:14px;color:#A1A1AA;line-height:1.8;margin-bottom:20px}.perforated{border:none;border-top:2px dashed rgba(255,255,255,.1);margin:20px 0}.qr-section{display:flex;align-items:center;gap:20px}.qr-box{width:90px;height:90px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.qr-img{width:80px;height:80px}.ticket-info{flex:1}.ticket-code{font-family:monospace;font-size:16px;font-weight:700;color:#9B97FF;letter-spacing:2px;margin-bottom:6px}.ticket-hint{font-size:12px;color:#666;line-height:1.5}.info-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.06)}.info-row:last-child{border-bottom:none}.info-label{color:#A1A1AA}.info-value{color:#E5E5EA;font-weight:500}.warning{background:rgba(255,159,10,.1);border:1px solid rgba(255,159,10,.2);border-radius:10px;padding:12px 16px;margin-top:16px;font-size:13px;color:#FF9F0A}.footer{text-align:center;padding:24px 0 0}.footer p{font-size:12px;color:#444;line-height:1.8}.footer a{color:#555;text-decoration:underline}
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="logo-wrap"><span class="logo-text">N</span></div>
+    <div class="brand-name">NexaCity</div>
+    <div class="brand-sub">Афиша</div>
+  </div>
+  <div class="ticket">
+    <div style="font-size:12px;color:#9B97FF;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">Электронный билет</div>
+    <div class="event-title" th:text="${eventTitle}">Imagine Dragons</div>
+    <div class="event-meta">
+      📅 <span th:text="${eventDate}">22 июля, 20:00</span><br/>
+      📍 <span th:text="${venue}">Лужники, Москва</span><br/>
+      🎫 Место: <strong style="color:#fff;" th:text="${seat}">B-14</strong>
+    </div>
+    <hr class="perforated"/>
+    <div class="qr-section">
+      <div class="qr-box">
+        <img th:src="${qrImageUrl}" class="qr-img" alt="QR" width="80" height="80"/>
+      </div>
+      <div class="ticket-info">
+        <div class="ticket-code" th:text="${ticketCode}">NC-TKT-00001</div>
+        <div class="ticket-hint">Покажи QR-код или код на входе.<br/>Без распечатки — достаточно телефона.</div>
+      </div>
+    </div>
+  </div>
+  <div class="warning">
+    ⚠️ Билет именной. Не передавай его третьим лицам.
+  </div>
+  <div class="footer">
+    <p>© <span th:text="${year}">2025</span> NexaCity · <a href="#">Правила возврата</a> · <a href="#">Поддержка</a></p>
+  </div>
+</div>
+</body>
+</html>

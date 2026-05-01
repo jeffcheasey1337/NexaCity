@@ -1,0 +1,22 @@
+# ════════════════════════════════════════════════════════
+# Dockerfile.dev — быстрый старт без полной сборки
+# Использует gradle wrapper для hot-reload
+# ════════════════════════════════════════════════════════
+FROM gradle:8.5-jdk17-alpine
+
+WORKDIR /build
+
+# Gradle кэш
+ENV GRADLE_USER_HOME=/gradle-cache
+RUN mkdir -p /gradle-cache
+
+COPY build.gradle settings.gradle ./
+COPY gradle ./gradle
+RUN gradle dependencies --no-daemon 2>/dev/null || true
+
+COPY src ./src
+
+EXPOSE 8080 5005
+
+CMD ["gradle", "bootRun", "--no-daemon", \
+     "--args=--spring.profiles.active=dev"]

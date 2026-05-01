@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/widget_order_status.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@drawable/widget_bg">
+
+    <!-- Шапка: логотип + кнопка refresh -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <ImageView android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/ic_logo" android:layout_marginEnd="6dp"/>
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="NexaCity"
+            android:textColor="#AAAAAA" android:textSize="11sp"/>
+
+        <ImageButton android:id="@+id/btnWidgetRefresh"
+            android:layout_width="24dp" android:layout_height="24dp"
+            android:src="@drawable/ic_close"
+            android:background="@android:color/transparent"
+            android:padding="2dp"/>
+    </LinearLayout>
+
+    <!-- Заголовок -->
+    <TextView android:id="@+id/tvWidgetTitle"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="NexaCity" android:textColor="#FFFFFF"
+        android:textSize="15sp" android:textStyle="bold"
+        android:layout_marginBottom="4dp"/>
+
+    <!-- Статус -->
+    <TextView android:id="@+id/tvWidgetStatus"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Нет активных заказов"
+        android:textColor="#CCCCCC" android:textSize="13sp"
+        android:layout_marginBottom="4dp"/>
+
+    <!-- ETA -->
+    <TextView android:id="@+id/tvWidgetEta"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#30D158" android:textSize="12sp" android:textStyle="bold"/>
+
+</LinearLayout>
