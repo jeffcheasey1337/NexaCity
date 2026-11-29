@@ -14,3 +14,9 @@ local.properties
 # Server
 server_clean/server/.gradle/
 server_clean/server/build/
+
+# Secrets and local config (do not commit)
+.env
+.env.*
+!.env.example
+android/app/google-services.json
